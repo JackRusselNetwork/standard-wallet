@@ -1,0 +1,2 @@
+# Known-answer vectors are read byte-for-byte by include_str!: never convert line endings.
+sw-seed/tests/*.txt -text

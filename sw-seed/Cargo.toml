@@ -1,0 +1,19 @@
+[package]
+name = "sw-seed"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Jack Chain wallet backup: own 24-word scheme (NOT BIP-39), Shamir 2-of-3, Argon2id passphrase"
+
+# Claude pre Jacka 2026-12-06. Only crates the canon already pins (same exact versions): no new
+# third-party code. No Unicode tables: diacritics are folded by a fixed whitelist (fail-closed).
+[dependencies]
+blake3  = { version = "=1.5.1", default-features = false }
+argon2  = { version = "=0.5.3", default-features = false, features = ["alloc", "zeroize"] }
+zeroize = "=1.9.0"
+
+# Fable S6 (Claude pre Jacka 2026-12-06): property tests. Same exact version the canon lock pins
+# (proptest 1.11.0, a4b2147); the workspace Cargo.lock is re-seeded from the canon lock so every
+# transitive crate keeps the canon's version too. Dev-only: not in the library's dependency tree.
+[dev-dependencies]
+proptest = "=1.11.0"

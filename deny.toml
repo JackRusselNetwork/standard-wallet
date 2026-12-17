@@ -1,0 +1,59 @@
+# cargo-deny config — supply-chain gate for the Standard Wallet workspace (sw-seed).
+# Claude pre Jacka 2026-12-06 (Fable P7 / W-S1 review 2). Copied from the canon jack-chain
+# `deny.toml` (a4b2147) and adjusted:
+#   * the canon's RUSTSEC-2026-0620 exception is NOT carried over: it is about curve25519-dalek,
+#     which this workspace does not use (an exception without its crate is only noise);
+#   * the jack-diag wrapper ban is replaced by a ban on network stacks: the backup crate must never
+#     be able to talk to a network (Jack: "malé jadro, bezpečné");
+#   * licences: only what the canon allows; the two canon-specific entries (CDLA for webpki-roots,
+#     Unlicense for fn-dsa) are left out until a crate here needs them.
+# Run: `cargo deny check` (advisories + bans + licenses + sources). Schema: cargo-deny 0.20 (v2).
+
+[advisories]
+version = 2
+yanked = "deny"
+unmaintained = "workspace"
+ignore = [
+    # Add a concrete RustSec ID only with a reason and a date, e.g. "RUSTSEC-YYYY-NNNN", # why + date
+]
+
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "0BSD",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "CC0-1.0",
+    "MPL-2.0",
+]
+confidence-threshold = 0.9
+private = { ignore = true }
+exceptions = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+deny = [
+    # No network stack anywhere in the backup workspace (a seed library that can open a socket is a
+    # seed library that can leak). Dev-dependencies included.
+    { crate = "ureq" },
+    { crate = "reqwest" },
+    { crate = "hyper" },
+    { crate = "rustls" },
+    { crate = "native-tls" },
+    { crate = "openssl" },
+    { crate = "openssl-sys" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

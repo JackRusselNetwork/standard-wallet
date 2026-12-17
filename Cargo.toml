@@ -1,0 +1,10 @@
+# Standard Wallet workspace (W-S1 part B) — Claude pre Jacka 2026-12-06.
+# Separate from jack-chain: jack-chain is never changed from here. `sw-seed` needs nothing from it.
+# Cargo.lock starts as a copy of the canon lock (a4b2147) so every shared crate keeps the canon's
+# exact version; cargo only prunes what this workspace does not use.
+[workspace]
+members = ["sw-seed"]
+resolver = "2"
+
+[profile.dev.package."*"]
+opt-level = 3

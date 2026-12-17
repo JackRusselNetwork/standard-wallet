@@ -1,0 +1,12 @@
+Copyright (c) 2021-2026 Jack Chain. All rights reserved.
+
+This repository is published for reading, review and independent verification only.
+No license is granted to copy, modify, distribute, sublicense, or use this code or
+these documents, in whole or in part, without prior written permission.
+
+Viewing and forking on GitHub are permitted only as provided by the GitHub Terms of Service.
+
+Third-party dependencies (Rust crates fetched by Cargo, listed in Cargo.lock) are not part
+of this repository and remain under their own licenses (MIT, Apache-2.0 and similar).
+
+Security vulnerabilities: please report privately, see SECURITY.md.

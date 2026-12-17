@@ -1,0 +1,82 @@
+# sw-seed format v1 -- INDEPENDENT test vectors (Claude pre Jacka 2026-12-06).
+# Produced by sw-seed/tests/independent/indep_vectors.py (Python 3.12, WSL Ubuntu 24.04), NOT by the
+# Rust crate. BLAKE3: own pure-Python code from the BLAKE3 paper, self-checked against the official
+# test_vectors.json (35 cases, hash + derive_key, sha256 dcb91ea8...f624). Argon2id: argon2-cffi
+# 25.1.0 (reference C libargon2). GF(2^8)/Shamir/words/checksums: written from the spec.
+# Passphrase canonical form: Python unicodedata NFC + cedilla->comma-below (S8).
+# This file is NEVER written by a Rust test (no BLESS); regenerate only with the script above.
+list0 186e2cf46f6448675be244f0e9eb5f6456e4812812f923f8dbc554dbac1b450b
+derive JACK/SW-SEED/v1 entropy|6a61636b|d0150fbe493c6578735dc005a12e9fa6db10e9ae07d4afe8a622c533cbfc122f
+derive JACK/SW-SEED/v1 checksum|6a61636b|52675d8471e8c1f874cce0aa75b0fa64a1dd0cb04fa422fdfacb460dc057a061
+derive JACK/SW-SEED/v1 share digest|6a61636b|8faef92fc382cc798a6f9d45e93b0d146e148f4582ef9115ee639887b3729645
+derive JACK/SW-SEED/v1 argon2 salt|6a61636b|92d0d7dd135af231027d55055e71a9d475ce6963d0129d372374747e0489a5e7
+derive JACK/SW-SEED/v1 wallet seed|6a61636b|85982a632fb840eb0750af02875f16eeb7182132b1274d885f207b8ddcd1e322
+derive JACK/SW-SEED/v1 wordlist|6a61636b|843a31301b5c327cfb49f27d5ed7c59f7a7337b0d5134dbb89dc776d56cc327f
+argon2id 70617373776f7264 736f6d6573616c74 64 1 1 729c7a54441bc13559bdca71348c4e554599e719c08a952601ed5c83618c1bbd
+argon2id - 00000000000000000000000000000000 65536 3 1 ef8be86d1dc2eb9dbbba8082ed05f767041686be9f02108d9a213fba3ecf4a1e
+argon2id 4bc3b4c588 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f 64 1 1 afa04ec7042ca5eca37294057b1946ead0d3a448e27fa7a7bf2998e9f97e7444
+case A
+os 0000000000000000000000000000000000000000000000000000000000000000
+user 6a61636b
+seed 2a5841d30b12c5e022494780dc5bb5ebcd011a0b08fed4e190f7a9afaed583bc
+words ckfd iebc ndac lbcc mfon acck ejea hiag nmfb llfo olme nabq bkae laib pono eobb japd hkjd kpkc onfe idln mimn eafc ihfd
+rnd 0101010101010101010101010101010101010101010101010101010101010101
+share0 caac babe feph dfcc idfm nhcq akpo gmjg ahie kjlk cfic laoc fflo dabg mlfp nehi bcjp majf pcfa eapp dlmk egdi ibef iann eige nodq
+share1 cbae babe bllf aiig cbeq dehp fnmq okmc npee aadj fjgh fmjf hapb mabp ogee dfmp aipk idcd fkfg fomb nccg oaej bmjb epdj endf eeam
+share2 ccag babe nhho idhb lgeb jfeo jjcq pipi jhag gicl iedi phna jkde aabd pnec jffa phcb nncl mlkn deeg hmie bnak jocj jehe fngp lpff
+pass 5452455a4f523f206e69653a206a61636b
+kdf tiny
+wallet d61b71bc61882e3bd982501c10e1c351ff657efbce56fedaad9676d426a4885e
+end
+case B
+os 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+user 6b6f636b792036203620312033
+seed 46efada95dc444363da6c147dbb836ea072bb38896bd219e8b26ac3c89ba069d
+words egoh pkng kjfj nmep eede gdna kgmh behn nlla idgp okaa hclk ldih ijgk lncj bjok ilcc gkml dmia jlkk agjf nnle acae caok
+rnd 202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f
+share0 cadl mdng glfj mpbl aalq dahh hlgn eald fkoq fekj fdnq kcln aofj nbji lffc dlda dmef bbdm jied gggc jebd jegb ojlo ibdc nipg dnic
+share1 cbdn mdng nina jdap nodq eddc nbfn lcap meni hoko fnhb capn fgcg abdl ajko becp ldhe eppl echm dnde ijno bnia kneo jodm omom nimo
+share2 ccdp mdng eafc digd jeem jngc lhed odjn ehdk aikm koom dbdo jhag lbfl jeaa goem dpga hfcg pngi aejb icgn aflj jboc ppgm mfea kfdm
+pass 4b6fcc826ecc8c205acc8c4c5459cc81203721
+kdf tiny
+wallet c3234bbd265aab6b821c9577b293b335c1a8444193ace980f453a05d0b132b1e
+end
+case C
+os ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+user -
+seed dcbeae61c8e738445ca51fbfa85170c736f25d7552cf854b0aa475a04c63b478
+words nmlc okoi gbmk iohg dieo efmq kfbg plpo kifh bhap mhdb gpci fnhb ffce mpip felm akkq ehfq kaef mgdq lehg ilcc gaag pdom
+rnd ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+share0 capn pppf ffce gmfl njie pcpn ooip cfcb hfpl heap ocmd foig pngi dgif knme gnpj eeki hpad laib kmgb fldc ljll odfb blgh likg kopp
+share1 cbpp pppf jike momi eanj gahk lmfq ekmj jlmq mial blcm mgcn lfck dhpl faea dddb becp jdhc legd hedh lkpi fcee domq djom adag ddcp
+share2 ccpa pppf ckcl dacj dhoi bbpo hlod papj mbcd mmac emib conb inoi khcn pcme jjob cefi didl ebdp mmjm ofec glib hfem epnf nafl jnng
+pass -
+kdf v1
+wallet c0655486ade8a72a69afa3af27a7bee5c0bd252e6a541857faf074ad853c8b86
+end
+case D
+os 6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283
+user c5a0c5a56173746ec3bd20c4bd75646f
+seed 2d67ff791f188c85fac651d23c9abb114f227e4aa78afcfae6978500679500d1
+words cngm hppo hjbl pbih imif fpko mgff bncq dmjd kllo bbep pcci hoen kkha ikpf mpke ogjc hife aagb hjfg aanf bjac dani iljg
+rnd c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7
+share0 caok eofn chel lfjo dmlj aifo ebpa jedj golq adbj lamn npjc omhi lhpc nieh mkog bfdd mpgj dlda oklq boeh odep aplm nijf dbaf oofg
+share1 cbom eofn pidg llkm pinc conb ilcc lbjg hdan kbgn jpbi aeco lbmp nhnp dlpc acpp oafm gjff hfoi aegj genc mkif dcop linp lgfe glgm
+share2 ccoo eofn eeod cbck enan fdmn mngf fcpd hijq fale hdfl lclo hdfl gikb jdgq nfag ldhe alea epkn kbna llfo lnmf nanb jgbh ccoo ceia
+pass c59e746566616e20c5a3617261
+kdf v1
+wallet bbf877fa6ae95d538cfa51b7a41fa3f0499eb8cd72b05ebc93197a18fe288967
+end
+case E
+os 5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a
+user 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff
+seed cf30ff63e7ca869f808e6134bbcc86b1f405f3635f7f2e3fa3474175fe9dda77
+words mpda apph gdod hmkk igjn piao iogd bdec llmb migm lbph eafc pdgf dfph hpcj odpo kdel hebb hfpl ojnd nkhd hola aoal fpmd
+rnd 0000000000000000000000000000000000000000000000000000000000000000
+share0 caac aaaa jgom klnd mmme digd fbhl ogfh oijg cgkk hnlp cfbp cbld acom hlhq hkef hgfa pmjp knhg eeam ckon mjlm opmm phhq fcbm edef
+share1 cbae aaaa lfnj lagm kopp bmda mamo epoi gbda bdgi klpj nmad ojlo hcbo hfnf cefi phcb niic fdlk nide lfpp fchn jkfk gami dnmo ajab
+share2 ccag aaaa fndg ngpc hjbl gajq egfo lhoq opfi aacg badk begk fieq dcec iglc bbkq iiah dlhm papj kmcg maam llkm eack bphb kbfk aohp
+pass 63cc8c6965726e79206b6fcc826ecc8c
+kdf tiny
+wallet f04b02bd1e1f5c3ba6d4d8f88b9289c92f91f1022f5c3836323e3e788a5244b4
+end

@@ -1,0 +1,9 @@
+# R3-H-06 (Gama + Opus 5.5, 2026-11-06): pin the toolchain so clippy/tests
+# are measured IDENTICALLY by everyone. Without this, "green clippy" differs per
+# machine (Opus 5.5 saw errors on 1.97 that 1.99 does not). Change only by team
+# agreement; whoever bumps it must re-run `cargo clippy --all-targets -D warnings`
+# and `cargo test --workspace` green first. Build with `--locked`.
+[toolchain]
+channel = "1.99.0"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

@@ -1,0 +1,42 @@
+# Fuzz targets for sw-seed (Claude pre Jacka 2026-12-06). Own workspace: never part of the library's
+# dependency tree; run with `cargo +nightly fuzz run <target> -s none -- -rss_limit_mb=1024`.
+[package]
+name = "sw-seed-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+sw-seed = { path = ".." }
+zeroize = "=1.9.0"
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "fold_passphrase"
+path = "fuzz_targets/fold_passphrase.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "shamir_combine"
+path = "fuzz_targets/shamir_combine.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wordlist_rules"
+path = "fuzz_targets/wordlist_rules.rs"
+test = false
+doc = false
+bench = false
